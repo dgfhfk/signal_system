@@ -1,0 +1,1119 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>信号与系统教学智能体 v4</title>
+<link rel="stylesheet" href="public/vendor/katex/katex.min.css"/>
+<script src="public/vendor/katex/katex.min.js"></script>
+<style>
+:root{
+  --bg:#f6f8fb;--panel:#fff;--line:#e5e7eb;--text:#1f2937;--muted:#6b7280;
+  --primary:#2563eb;--primary2:#1d4ed8;--soft:#eff6ff;--good:#ecfdf5;--warn:#fff7ed;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,"Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text)}
+header{height:72px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 24px;position:sticky;top:0;z-index:10}
+.brand h1{font-size:22px;margin:0}.brand .sub{font-size:12px;color:var(--muted);margin-top:4px}
+.status{font-size:12px;color:#166534;background:#ecfdf5;border:1px solid #bbf7d0;padding:6px 10px;border-radius:999px}
+.app{display:grid;grid-template-columns:230px 1fr;min-height:calc(100vh - 72px)}
+.sidebar{background:#0f172a;color:#fff;padding:18px 14px;position:sticky;top:72px;height:calc(100vh - 72px);overflow:auto}
+.group{font-size:11px;color:#94a3b8;margin:12px 10px 6px}
+.nav{width:100%;border:0;background:transparent;color:#cbd5e1;text-align:left;padding:10px 12px;border-radius:8px;margin:2px 0;cursor:pointer}
+.nav:hover,.nav.active{background:#1e293b;color:#fff}
+.main{padding:20px;max-width:1450px;width:100%;min-width:0;margin:0 auto}
+.layout{display:grid;grid-template-columns:310px minmax(0,1fr);gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;box-shadow:0 1px 2px rgba(0,0,0,.03);margin-bottom:16px}
+.card h2,.card h3{margin-top:0}.muted{color:var(--muted);font-size:13px}
+.badge{display:inline-block;font-size:11px;padding:4px 8px;border-radius:999px;background:#eef2ff;color:#3730a3;margin:2px 4px 2px 0}
+.btn{border:0;border-radius:8px;padding:9px 13px;background:var(--primary);color:#fff;cursor:pointer;margin:4px 4px 4px 0}
+.btn.secondary{background:#e5e7eb;color:#111827}.btn.ghost{background:#fff;color:var(--primary);border:1px solid #93c5fd}
+.task{display:block;width:100%;text-align:left;color:inherit;background:#fff;padding:10px;border:1px solid var(--line);border-radius:8px;margin:8px 0;cursor:pointer}
+.task:hover,.task.active{border-color:#93c5fd;background:#f8fbff}
+.field{margin:12px 0}.field label{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
+select,input[type=number],input[type=text],textarea{width:100%;padding:9px;border:1px solid #d1d5db;border-radius:8px;background:#fff}
+input[type=range]{width:100%}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.plotgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.plot{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px}
+.plot .title{font-size:13px;font-weight:700;margin-bottom:6px}
+canvas{width:100%;height:190px;border-radius:8px;background:#fff}
+.formula{background:#f8fafc;border-left:4px solid var(--primary);padding:10px 12px;margin:10px 0}
+.info{background:var(--soft);border:1px solid #bfdbfe;padding:12px;border-radius:10px;margin:10px 0}
+.good{background:var(--good);border:1px solid #a7f3d0;padding:10px;border-radius:9px;margin-top:8px}
+.warn{background:var(--warn);border:1px solid #fed7aa;padding:10px;border-radius:9px;margin-top:8px}
+.qbox{border:1px solid var(--line);border-radius:10px;padding:12px;margin:10px 0}
+.practice-question{min-width:0;margin:0;padding:14px 0;border:0;border-top:1px solid var(--line)}
+.practice-question legend{float:left;width:100%;padding:0 0 10px;font-size:15px;font-weight:600;line-height:1.6;overflow-wrap:anywhere}
+.practice-option,.practice-blank{display:flex;align-items:baseline;gap:8px;clear:both;margin-bottom:6px;padding:8px 10px;border:1px solid var(--line);border-radius:6px}
+.practice-option{cursor:pointer}
+.practice-option:has(input:checked){border-color:#93c5fd;background:var(--soft)}
+.practice-option input{accent-color:var(--primary);flex:none}
+.practice-blank{display:block;border:0;padding:0;max-width:27em}
+.practice-blank input{margin-top:5px}
+.practice-result{overflow-wrap:anywhere}
+.formula,.plot,.method-body{min-width:0;overflow-x:auto}
+.log{font-family:Consolas,monospace;background:#0f172a;color:#e2e8f0;padding:12px;border-radius:9px;white-space:pre-wrap;max-height:280px;overflow:auto;font-size:12px}
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.kpi{font-size:26px;font-weight:700;margin-top:5px}
+.table{width:100%;border-collapse:collapse;font-size:13px}.table th,.table td{border-bottom:1px solid var(--line);padding:9px;text-align:left;vertical-align:top}
+.hidden{display:none}
+.progress{height:10px;background:#e5e7eb;border-radius:999px;overflow:hidden}.progress span{display:block;height:100%;background:var(--primary)}
+.mastery{display:grid;grid-template-columns:145px 1fr 50px;gap:10px;align-items:center;margin:8px 0}
+@media(max-width:1050px){.layout,.app{grid-template-columns:minmax(0,1fr)}.sidebar{position:static;height:auto;display:flex;gap:6px;overflow:auto}.group{display:none}.nav{width:auto;white-space:nowrap}.plotgrid,.row3,.row2,.kpi-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){header{height:auto;padding:12px 14px;position:static;flex-wrap:wrap;gap:8px}.brand h1{font-size:18px}.main{padding:12px}.card{padding:12px}}
+
+.deploybar{font-size:12px;color:#475569;margin-top:6px}
+.deploybar b{color:#0f172a}
+
+.circuit-wrap{background:#fbfdff;border:1px solid #dbeafe;border-radius:10px;padding:12px;margin:10px 0}
+.circuit-svg{width:100%;max-width:760px;height:auto;display:block;margin:auto}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:#475569;margin:6px 0}
+.legend span::before{content:"";display:inline-block;width:18px;height:3px;margin-right:5px;vertical-align:middle;background:var(--c)}
+.eqchain{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;margin:10px 0}
+.eqstep{border:1px solid #dbeafe;background:#f8fbff;border-radius:9px;padding:9px;font-size:13px}
+.method-details{border:1px solid var(--line);border-radius:10px;margin:12px 0;background:#fff;overflow:hidden}
+.method-details summary{cursor:pointer;font-weight:700;padding:12px 14px;background:#f8fafc}
+.method-details[open] summary{border-bottom:1px solid var(--line)}
+.method-body{padding:12px 14px}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <h1>《信号与系统》教学智能体</h1>
+    <div class="sub">任务驱动 · 参数交互 · 动态可视化 · 学习诊断 · 过程记录</div>
+  </div>
+  <div class="status">演示原型 · 本地运行</div>
+  <div class="deploybar">数据模式：<b id="dataMode">浏览器本地保存</b> · 当前学生：<b id="studentIdShow">-</b></div>
+</header>
+
+<div class="app">
+<aside class="sidebar">
+  <div class="group">课程入口</div>
+  <button class="nav active" aria-current="page" onclick="showPage('home',this)">课程总览</button>
+  <div class="group" id="learningNav">知识点学习</div>
+  <div class="group">教师端</div>
+  <button class="nav" onclick="showPage('teacher',this)">学习过程与学情</button>
+</aside>
+
+<main class="main">
+<section id="home">
+  <div class="card">
+    <h2>知识点学习</h2>
+    <p>连续与离散信号系统的时域、频域和复频域分析。</p>
+    <span class="badge">目标1：时域分析</span><span class="badge">目标2：频域分析</span><span class="badge">目标3：复频域分析</span>
+  </div>
+  <div class="row3" id="moduleOverview"></div>
+</section>
+
+<section id="module" class="hidden">
+  <div class="card">
+    <h2 id="moduleTitle"></h2>
+    <div id="moduleDesc" class="muted"></div>
+  </div>
+  <div class="layout">
+    <div>
+      <div class="card">
+        <h3>学习任务</h3>
+        <div id="taskList"></div>
+      </div>
+      <div class="card" id="paramCard">
+        <h3>参数设置</h3>
+        <div id="paramPanel"></div>
+      </div>
+      <div class="card">
+        <h3>学习提示</h3>
+        <div id="hintPanel" class="info">请选择学习任务并开始交互。</div>
+      </div>
+    </div>
+    <div>
+      <div class="card">
+        <h3>知识与公式</h3>
+        <div id="knowledgePanel"></div>
+      </div>
+      <div class="card" id="vizCard">
+        <h3>交互可视化</h3>
+        <div id="vizPanel"></div>
+      </div>
+      <div class="card">
+        <h3>随堂练习</h3>
+        <p id="practiceProgress" class="muted" role="status"></p>
+        <div id="questionPanel"></div>
+      </div>
+      <div class="card">
+        <h3>学习记录与小结</h3>
+        <div id="recordPanel"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="teacher" class="hidden">
+  <div class="kpi-grid">
+    <div class="card"><div class="muted">参与学生</div><div class="kpi" id="kpiStudents">-</div></div>
+    <div class="card"><div class="muted">已完成核心任务</div><div class="kpi" id="kpiDone">-</div></div>
+    <div class="card"><div class="muted">需重点关注</div><div class="kpi" id="kpiFocus">-</div></div>
+    <div class="card"><div class="muted">重复错误率</div><div class="kpi" id="kpiRepeat">-</div></div>
+  </div>
+  <div class="card">
+    <h3>知识点学情概览</h3>
+    <table class="table">
+      <thead><tr><th>模块</th><th>主要薄弱点</th><th>教师建议</th></tr></thead>
+      <tbody id="teacherTableBody">
+        <tr><td colspan="3" class="muted">正在加载本机数据……</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+      <h3 style="margin:0">过程日志</h3>
+      <div>
+        <button class="btn ghost" onclick="refreshTeacherView()">刷新</button>
+        <button class="btn ghost" onclick="exportLocalData()">导出本机数据</button>
+      </div>
+    </div>
+    <div id="eventLog" class="log" style="margin-top:10px">等待加载……</div>
+  </div>
+</section>
+</main>
+</div>
+
+<script>
+const events=[];
+const records=[];
+let currentModule='conv', currentTask=0;
+
+// ===== 日志与节流 =====
+function logEvent(e){
+  e.time=new Date().toISOString();
+  events.push(e);
+  const el=document.getElementById('eventLog');
+  if(el) el.textContent = JSON.stringify(events.slice(-100), null, 2);
+  saveEventPersistent(e).catch(()=>{});
+}
+function logEventThrottled(e, key, ms=800){
+  logEventThrottled._t = logEventThrottled._t || {};
+  const now = Date.now();
+  if(logEventThrottled._t[key] && now - logEventThrottled._t[key] < ms) return;
+  logEventThrottled._t[key] = now;
+  logEvent(e);
+}
+function navActive(btn){if(!btn)return;document.querySelectorAll('.nav').forEach(x=>{
+  x.classList.toggle('active',x===btn);
+  if(x===btn)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current');
+})}
+function showPage(id,btn){
+  document.querySelectorAll('main>section').forEach(s=>s.classList.add('hidden'));
+  document.getElementById(id).classList.remove('hidden');
+  navActive(btn);
+  if(id==='teacher'){ refreshTeacherView(); }
+}
+function openModule(key,btn){
+  showPage('module',btn||document.querySelector(`[data-module="${key}"]`));currentModule=key;currentTask=0;renderModule();
+  logEvent({type:'module_open',module:key});
+}
+function typeset(root=document.getElementById('module')){
+ if(!window.katex)return;
+ const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+ const nodes=[];
+ while(walker.nextNode())if(/\\[\[(]/.test(walker.currentNode.data)&&!walker.currentNode.parentElement.closest('.katex'))nodes.push(walker.currentNode);
+ for(const node of nodes){
+   const source=node.data, fragment=document.createDocumentFragment();
+   let end=0;
+   for(const match of source.matchAll(/\\\[([\s\S]+?)\\\]|\\\(([\s\S]+?)\\\)/g)){
+     const formula=document.createElement('span');
+     window.katex.render(match[1]??match[2],formula,{displayMode:match[1]!==undefined,throwOnError:false,strict:false});
+     fragment.append(source.slice(end,match.index),formula);
+     end=match.index+match[0].length;
+   }
+   if(end){fragment.append(source.slice(end));node.replaceWith(fragment);}
+ }
+}
+
+const modules={
+conv:{
+ title:'时域变换与卷积分析',
+ desc:'冲激抽样、时域变换、连续与离散卷积、LTI 系统的零状态响应。',
+ tasks:[
+  {name:'任务1：连续时间卷积图解',kind:'ctconv'},
+  {name:'任务2：离散时间卷积',kind:'dtconv'},
+  {name:'任务3：卷积与零状态响应',kind:'zs'}
+ ]
+},
+fourier:{
+ title:'傅里叶级数与频谱变换',
+ desc:'周期信号的离散谱线、矩形脉冲的连续频谱，以及时移与反转。',
+ tasks:[{name:'任务1：矩形脉冲与频谱',kind:'rectft'},{name:'任务2：时移与相位谱',kind:'timeshift'}]
+},
+sampling:{
+ title:'抽样定理、调制与无失真',
+ desc:'奈奎斯特条件、抽样后的频谱复制、余弦调制与无失真传输。',
+ tasks:[{name:'任务1：采样频率与频谱复制',kind:'sampling'},{name:'任务2：调制与无失真传输',kind:'modulation'}]
+},
+laplace:{
+ title:'拉普拉斯域与连续系统',
+ desc:'由微分方程建立系统函数，根据极点分析自然响应与稳定性。',
+ tasks:[{name:'任务1：系统函数与极点',kind:'laplace'},{name:'任务2：极点位置与自然响应',kind:'pole'}]
+},
+z:{
+ title:'Z 变换与离散系统分析',
+ desc:'差分方程、系统函数、收敛域与单位圆稳定性判据。',
+ tasks:[{name:'任务1：ROC与稳定性',kind:'zroc'}]
+}
+};
+
+// 题库只包含单选题与结构化填空；数字空允许等值的小数写法。
+const practiceBank={
+ ctconv:[
+   {id:'ct_concept_01',prompt:'两个单位矩形脉冲在 [0, 1] 上的幅度均为 1。0 < t < 1 时，卷积值 y(t) 为多少？',options:{'0':'0',t:'t','1-t':'1 − t',one:'1'},correct:'t',explain:'此时重叠区间为 [0, t]，被积函数在区间内为 1，所以积分值为 t。',topic:'重叠区间理解错误'},
+   {id:'ct_support_02',prompt:'幅值为 1 的两个矩形脉冲分别支撑在 [0, 1] 和 [0, 2]，卷积的支撑区间为 [____, ____]。',blanks:[['左端点',0],['右端点',3]],explain:'卷积支撑区间的端点分别为 0 + 0 和 1 + 2。',topic:'支撑区间求和错误'},
+   {id:'ct_impulse_01',prompt:'对 t 从 −∞ 到 ∞ 积分，(t + 1)δ(2t − 4) 的积分值为 ____。',blanks:[['积分值',1.5]],explain:'冲激位置在 t = 2，尺度系数为 1/2，抽样得到 (2 + 1)/2 = 1.5。',topic:'冲激抽样与尺度性质'}
+ ],
+ dtconv:[
+   {id:'dt_concept_01',prompt:'在离散卷积中，先对重叠样点逐项相乘，再对乘积做什么运算？',options:{sum:'求和',max:'取最大值',avg:'求平均'},correct:'sum',explain:'每一项是 x[k]h[n−k]，对所有 k 的乘积求和得到 y[n]。',topic:'卷积乘积求和'},
+   {id:'dt_sample_01',prompt:'若 x[0] = 1、x[1] = 2，h[0] = 1、h[1] = 3（其余样点为 0），则卷积值 y[1] = ____。',blanks:[['y[1]',5]],explain:'y[1] = x[0]h[1] + x[1]h[0] = 3 + 2 = 5。',topic:'离散卷积计算错误'}
+ ],
+ zs:[
+   {id:'zs_rlc_01',prompt:'RLC 电路视为 LTI 系统，零初始条件下的输出是什么？',options:{conv:'输入与冲激响应的卷积',mul:'输入与冲激响应的逐点乘积',sum:'输入与冲激响应的和'},correct:'conv',explain:'零初始条件下，输出就是零状态响应，等于 x(t) 与 h(t) 的卷积。',topic:'混淆卷积与逐点乘积'},
+   {id:'zs_total_01',prompt:'存在非零初始储能时，全响应等于哪两项之和？',options:{decompose:'零输入响应与零状态响应',input:'输入信号与零状态响应',impulse:'零状态响应与冲激响应'},correct:'decompose',explain:'零输入响应由初始状态产生；零状态响应由外部输入产生。两项相加得到全响应。',topic:'混淆零状态响应与全响应'}
+ ],
+ rectft:[
+   {id:'ft_width_01',prompt:'中心在原点的单位矩形脉冲变宽时，它的幅度谱主瓣如何变化？',options:{n:'变窄',w:'变宽',same:'不变'},correct:'n',explain:'首个正频率零点为 2π/T，T 越大，该零点越靠近原点。',topic:'时宽频宽关系混淆'},
+   {id:'ft_series_01',prompt:'连续时间周期矩形脉冲的傅里叶级数对应哪种频谱？',options:{continuous:'连续频谱',lines:'基频整数倍处的离散谱线',dc:'仅直流谱线'},correct:'lines',explain:'周期信号由基频及其整数倍的谐波组成，傅里叶级数系数给出各谱线的权重。',topic:'离散谱与连续谱'}
+ ],
+ timeshift:[
+   {id:'ft_shift_01',prompt:'把 x(t) 延迟 t₀ 后，频谱的哪部分保持不变？',options:{phase:'相位谱',both:'幅度谱和相位谱',mag:'幅度谱'},correct:'mag',explain:'时移对应频域乘以 e⁻ʲωᵗ⁰，该因子的模为 1。',topic:'时移与相位谱'},
+   {id:'ft_shift_02',prompt:'当 t₀ = 2 s 时，时移引入的相位项 −ωt₀ 对 ω 的斜率为 ____。',blanks:[['斜率',-2]],explain:'−ωt₀ 对 ω 的斜率为 −t₀，代入 t₀ = 2 s 得 −2。',topic:'相位斜率'}
+ ],
+ sampling:[
+   {id:'sampling_rate_01',prompt:'带限信号的最高频率为 3 kHz，按奈奎斯特条件计算的最低抽样频率为 ____ kHz。',blanks:[['抽样频率（kHz）',6]],explain:'最低抽样频率为最高频率的两倍，即 2 × 3 = 6 kHz。',topic:'奈奎斯特抽样频率'},
+   {id:'sampling_alias_01',prompt:'最高频率为 3 kHz 的带限信号以 4 kHz 抽样，频谱副本会怎样？',options:{overlap:'相邻副本重叠，发生混叠',clear:'相邻副本完全分离',touch:'相邻副本恰好相接'},correct:'overlap',explain:'4 kHz 小于 6 kHz，相邻频谱副本重叠。',topic:'混叠判断'}
+ ],
+ modulation:[
+   {id:'modulation_01',prompt:'基带信号乘以 cos(ω₀t) 后，频谱如何变化？',options:{left:'只向负频率方向搬移',both:'分别向 ±ω₀ 搬移，并将每份频谱乘以 1/2',narrow:'中心不变、带宽减半'},correct:'both',explain:'余弦等于两个复指数之和的一半，因此产生正负两个移频副本，每份乘以 1/2。',topic:'余弦调制频谱搬移'},
+   {id:'distortionless_01',prompt:'若 y(t) = 2x(t − 3)，无失真传输的增益 K = ____，时延 t_d = ____ s。',blanks:[['增益 K',2],['时延（s）',3]],explain:'与 y(t) = Kx(t − t_d) 对照，幅度缩放 2 倍、延迟 3 秒。',topic:'无失真传输条件'}
+ ],
+ laplace:[
+   {id:'lp_pole_01',prompt:'系统函数 H(s) = 1/(s + 2) 的极点为 s = ____。',blanks:[['极点 s',-2]],explain:'令分母 s + 2 = 0，得到 s = −2。',topic:'极点求解错误'},
+   {id:'lp_function_01',prompt:'微分方程 y′(t) + 4y(t) = 2x(t) 在零初始条件下的系统函数是什么？',options:{b:'4/(s + 2)',a:'2/(s + 4)',c:'(s + 4)/2'},correct:'a',explain:'拉普拉斯变换得到 (s + 4)Y(s) = 2X(s)，因此 Y(s)/X(s) = 2/(s + 4)。',topic:'系统函数求解'}
+ ],
+ pole:[
+   {id:'pole_decay_01',prompt:'实极点 p = −1 对应的自然响应分量 eᵖᵗ，在 t 增大时如何变化？',options:{grow:'指数增长',decay:'指数衰减',constant:'保持不变'},correct:'decay',explain:'p = −1 时，自然响应分量为 e⁻ᵗ，随 t 增大而衰减。',topic:'极点与自然响应'},
+   {id:'pole_stability_01',prompt:'因果连续 LTI 系统的有理系统函数没有未约去的虚轴或右半平面极点。该系统是否 BIBO 稳定？',options:{yes:'稳定',no:'不稳定',unknown:'必须知道输入才能判断'},correct:'yes',explain:'对因果有理系统，所有极点实部严格小于零时，收敛域包含虚轴，系统 BIBO 稳定。',topic:'连续系统稳定性'}
+ ],
+ zroc:[
+   {id:'z_roc_01',prompt:'因果离散 LTI 系统的 H(z) 收敛域为 |z| > 0.5。系统是否 BIBO 稳定？',options:{yes:'稳定',no:'不稳定',unknown:'必须知道输入才能判断'},correct:'yes',explain:'单位圆 |z| = 1 位于收敛域内，因此系统稳定。',topic:'单位圆判定错误'},
+   {id:'z_diff_01',prompt:'初始静止时，y[n] − 0.5y[n−1] = x[n] 所对应系统的极点为 z = ____。',blanks:[['极点 z',0.5]],explain:'H(z) = 1/(1 − 0.5z⁻¹) = z/(z − 0.5)，分母在 z = 0.5 为零。',topic:'差分方程与系统函数'}
+ ]
+};
+const practiceAttempts=new Map();
+const practicePanel=document.getElementById('questionPanel');
+
+function renderModuleNavigation(){
+ const entries=Object.entries(modules);
+ document.getElementById('learningNav').insertAdjacentHTML('afterend',entries.map(([key,m])=>`<button class="nav" type="button" data-module="${key}" onclick="openModule('${key}',this)">${m.title}</button>`).join(''));
+ document.getElementById('moduleOverview').innerHTML=entries.map(([key,m])=>`<div class="card"><h3>${m.title}</h3><p class="muted">${m.desc}</p><button class="btn" type="button" onclick="openModule('${key}')">进入模块</button></div>`).join('');
+}
+function activeQuestions(){return practiceBank[modules[currentModule].tasks[currentTask].kind];}
+function updatePracticeProgress(){
+ const questions=activeQuestions();
+ const attempts=questions.map(q=>practiceAttempts.get(q.id)).filter(Boolean);
+ document.getElementById('practiceProgress').textContent=`已作答 ${attempts.length}/${questions.length} · 答对 ${attempts.filter(a=>a.is_correct).length}/${questions.length}`;
+}
+function renderPractice(){
+ practicePanel.innerHTML=activeQuestions().map((q,i)=>{
+   const inputs=q.options?Object.entries(q.options).map(([key,label],j)=>`<label class="practice-option"><input type="radio" name="answer" value="${key}"><span>${'ABCD'[j]}. ${label}</span></label>`).join(''):
+     q.blanks.map(([label])=>`<label class="practice-blank"><span>${label}</span><input type="text" name="answer" inputmode="decimal" autocomplete="off" maxlength="48"></label>`).join('');
+   return `<form data-question="${q.id}"><fieldset class="practice-question"><legend><span class="badge">${q.options?'单选题':'填空题'}</span> ${i+1}. ${escapeText(q.prompt)}</legend>${inputs}<button class="btn" type="submit">提交答案</button><div class="practice-result" role="status"></div></fieldset></form>`;
+ }).join('');
+ for(const q of activeQuestions()){
+   const attempt=practiceAttempts.get(q.id);
+   if(!attempt)continue;
+   const form=practicePanel.querySelector(`[data-question="${q.id}"]`);
+   if(q.options){
+     for(const input of form.querySelectorAll('input'))input.checked=input.value===attempt.answer;
+   }else{
+     form.querySelectorAll('input').forEach((input,i)=>input.value=attempt.answer[i]??'');
+   }
+   showPracticeResult(form,q,attempt.is_correct);
+ }
+ updatePracticeProgress();
+}
+function escapeText(value){
+ return String(value).replace(/[&<>]/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;'})[char]);
+}
+function matchesNumber(raw,target){
+ const value=raw.normalize('NFKC').replace(/\u2212/g,'-').trim();
+ const fraction=value.match(/^([+-]?\d+)\s*\/\s*([+-]?\d+)$/);
+ if(fraction)return Number(fraction[1])/Number(fraction[2])===target;
+ return /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(value)&&Number(value)===target;
+}
+function showPracticeResult(form,q,correct){
+ const result=form.querySelector('.practice-result');
+ result.className=`practice-result ${correct?'good':'warn'}`;
+ result.textContent=`${correct?'回答正确':'回答错误'}。${q.explain}`;
+}
+practicePanel.addEventListener('submit',event=>{
+ event.preventDefault();
+ const form=event.target;
+ const q=activeQuestions().find(item=>item.id===form.dataset.question);
+ if(!q)return;
+ const answers=new FormData(form).getAll('answer').map(value=>value.trim());
+ const firstEmpty=answers.findIndex(value=>!value);
+ if(!answers.length||firstEmpty>=0){
+   const result=form.querySelector('.practice-result');
+   result.className='practice-result warn';
+   result.textContent=q.options?'请先选择一个答案。':'请先填写所有空格。';
+   form.querySelectorAll('input')[Math.max(0,firstEmpty)].focus();
+   return;
+ }
+ const isCorrect=q.options?answers[0]===q.correct:q.blanks.every(([,value],i)=>matchesNumber(answers[i],value));
+ const module=modules[currentModule];
+ const attempt={module:module.title,task:module.tasks[currentTask].name,question_id:q.id,
+   answer:q.options?answers[0]:answers,is_correct:isCorrect,error_type:isCorrect?'':q.topic,practice_version:1};
+ practiceAttempts.set(q.id,attempt);
+ saveSubmissionPersistent(attempt);
+ showPracticeResult(form,q,isCorrect);
+ updatePracticeProgress();
+ addRecord(q.prompt,isCorrect?'回答正确':'回答错误');
+});
+
+function renderModule(){
+ const m=modules[currentModule];
+ document.getElementById('moduleTitle').textContent=m.title;
+ document.getElementById('moduleDesc').textContent=m.desc;
+ document.getElementById('taskList').innerHTML=m.tasks.map((t,i)=>`<button type="button" class="task ${i===currentTask?'active':''}" aria-pressed="${i===currentTask}" onclick="selectTask(${i})">${t.name}</button>`).join('');
+ renderTask();
+}
+function selectTask(i){currentTask=i;renderModule();document.querySelector('.task.active').focus();logEvent({type:'task_select',module:currentModule,task:i})}
+function renderTask(){
+ const kind=modules[currentModule].tasks[currentTask].kind;
+ const renderers={ctconv:renderCTConv,dtconv:renderDTConv,zs:renderZS,rectft:renderRectFT,timeshift:renderTimeShift,sampling:renderSampling,modulation:renderModulation,laplace:renderLaplace,pole:renderPole,zroc:renderZROC};
+ document.getElementById('paramPanel').replaceChildren();
+ document.getElementById('vizPanel').replaceChildren();
+ renderers[kind]();
+ document.getElementById('paramCard').classList.toggle('hidden',!document.getElementById('paramPanel').hasChildNodes());
+ document.getElementById('vizCard').classList.toggle('hidden',!document.getElementById('vizPanel').hasChildNodes());
+ renderPractice();
+ renderRecords();
+ typeset();
+}
+function setHint(html){document.getElementById('hintPanel').innerHTML=html}
+function addRecord(title,body){
+ records.push({module:currentModule,title,body,time:new Date().toLocaleString()});
+ renderRecords();
+}
+function renderRecords(){
+ document.getElementById('recordPanel').innerHTML=records.filter(r=>r.module===currentModule).slice(-8).map(r=>`<div class="qbox"><b>${escapeText(r.title)}</b><div class="muted">${r.time}</div><div>${r.body}</div></div>`).join('') || '<div class="muted">暂无本次学习记录。</div>';
+}
+
+function basicCanvas(id,title){
+ return `<div class="plot"><div class="title">${title}</div><canvas id="${id}" width="900" height="260"></canvas></div>`;
+}
+function axis(ctx,w,h,xmin,xmax,ymin,ymax){
+ ctx.clearRect(0,0,w,h);ctx.strokeStyle='#cbd5e1';ctx.lineWidth=1;
+ const X=x=>(x-xmin)/(xmax-xmin)*w, Y=y=>h-(y-ymin)/(ymax-ymin)*h;
+ ctx.beginPath();ctx.moveTo(0,Y(0));ctx.lineTo(w,Y(0));ctx.moveTo(X(0),0);ctx.lineTo(X(0),h);ctx.stroke();
+ return {X,Y};
+}
+function niceTick(v){
+ if(Math.abs(v)<1e-10)return '0';
+ const a=Math.abs(v);return a>=10?String(Number(v.toFixed(1))):a>=1?String(Number(v.toFixed(2))):String(Number(v.toFixed(3)));
+}
+function annotateAxis(ctx,map,w,h,xmin,xmax,ymin,ymax,xLabel='t (s)',yLabel=''){
+ ctx.save();ctx.font='12px Arial';ctx.fillStyle='#475569';ctx.strokeStyle='#94a3b8';ctx.lineWidth=1;
+ const y0=(ymin<=0&&ymax>=0)?map.Y(0):h-24, x0=(xmin<=0&&xmax>=0)?map.X(0):28;
+ const xticks=5;
+ for(let i=0;i<=xticks;i++){
+   const x=xmin+(xmax-xmin)*i/xticks,px=map.X(x);
+   if(y0>=0&&y0<=h){ctx.beginPath();ctx.moveTo(px,y0-4);ctx.lineTo(px,y0+4);ctx.stroke();}
+   const lab=niceTick(x);ctx.fillText(lab,Math.max(2,Math.min(w-28,px-7)),Math.min(h-4,Math.max(13,y0+17)));
+ }
+ const yticks=4;
+ for(let i=0;i<=yticks;i++){
+   const y=ymin+(ymax-ymin)*i/yticks,py=map.Y(y);
+   if(x0>=0&&x0<=w){ctx.beginPath();ctx.moveTo(x0-4,py);ctx.lineTo(x0+4,py);ctx.stroke();}
+   if(Math.abs(y)>1e-10)ctx.fillText(niceTick(y),Math.max(4,Math.min(w-48,x0+6)),Math.max(12,Math.min(h-4,py-3)));
+ }
+ if(xmin<=0&&xmax>=0&&ymin<=0&&ymax>=0){ctx.fillStyle='#111827';ctx.font='bold 12px Arial';ctx.fillText('0',Math.max(4,x0+6),Math.min(h-4,y0+16));}
+ ctx.fillStyle='#111827';ctx.font='bold 12px Arial';ctx.fillText(xLabel,Math.max(4,w-58),Math.max(14,Math.min(h-6,y0-8)));
+ if(yLabel){ctx.save();ctx.translate(Math.max(14,x0+18),18);ctx.rotate(-Math.PI/2);ctx.fillText(yLabel,0,0);ctx.restore();}
+ ctx.restore();
+}
+function markXValue(ctx,map,w,h,x,y0,label){
+ const px=map.X(x);ctx.save();ctx.strokeStyle='rgba(220,38,38,.55)';ctx.setLineDash([4,4]);ctx.beginPath();ctx.moveTo(px,8);ctx.lineTo(px,h-8);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle='#b91c1c';ctx.font='bold 12px Arial';ctx.fillText(label,Math.max(4,Math.min(w-92,px+5)),Math.max(16,Math.min(h-6,y0+34)));ctx.restore();
+}
+function drawRect(ctx,map,a,b,amp=1,color='#2563eb'){
+ ctx.strokeStyle=color;ctx.lineWidth=3;ctx.beginPath();
+ ctx.moveTo(map.X(a),map.Y(0));ctx.lineTo(map.X(a),map.Y(amp));ctx.lineTo(map.X(b),map.Y(amp));ctx.lineTo(map.X(b),map.Y(0));ctx.stroke();
+}
+function drawPolyline(ctx,map,pts,color='#2563eb'){
+ ctx.strokeStyle=color;ctx.lineWidth=3;ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(map.X(p[0]),map.Y(p[1])):ctx.moveTo(map.X(p[0]),map.Y(p[1])));ctx.stroke();
+}
+
+function renderCTConv(){
+ document.getElementById('paramPanel').innerHTML=`
+ <div class="field"><label>x(t) 类型</label><select id="xType" onchange="drawCTConv()"><option value="rect">矩形脉冲</option><option value="tri">三角脉冲</option></select></div>
+ <div class="field"><label>h(t) 类型</label><select id="hType" onchange="drawCTConv()"><option value="rect">矩形脉冲</option><option value="tri">三角脉冲</option></select></div>
+ <div class="field"><label>平移参数 t：<span id="tShow">0.00</span></label><input id="tSlider" type="range" min="-1.5" max="2.5" step="0.02" value="0" oninput="drawCTConv()"></div>
+ <div class="field">
+   <label>第二行显示</label>
+   <select id="hStage" onchange="drawCTConv()">
+     <option value="original">h(τ)</option>
+     <option value="flip">h(-τ)</option>
+     <option value="shift" selected>h(t-τ)</option>
+     <option value="all">三者叠加对照</option>
+   </select>
+ </div>
+ <button class="btn ghost" onclick="resetCT()">恢复默认</button>`;
+ document.getElementById('knowledgePanel').innerHTML=`
+ <p>连续时间卷积定义：</p>
+ \\[
+ y(t)=(x\\ast h)(t)
+ =\\int_{-\\infty}^{\\infty}x(\\tau)\\,h(t-\\tau)\\,\\mathrm{d}\\tau
+ \\]
+ <p>任意输入信号可表示为冲激信号的连续叠加：</p>
+ \\[
+ x(t)=\\int_{-\\infty}^{\\infty}x(\\tau)\\,\\delta(t-\\tau)\\,\\mathrm{d}\\tau
+ \\]
+ <p>对于LTI系统，若单位冲激响应为 \\(h(t)\\)，则在零初始条件下：</p>
+ \\[
+ y_{\\mathrm{zs}}(t)=(x\\ast h)(t)
+ \\]
+ <div class="info"><b>核心关系：</b>卷积给出LTI系统的零状态响应；若系统存在非零初始条件，还需叠加零输入响应。</div>`;
+ document.getElementById('vizPanel').innerHTML=`
+ <div class="plot"><div class="title">第一行：输入信号 x(τ)</div><canvas id="cRow1" width="1000" height="210"></canvas></div>
+ <div class="plot" style="margin-top:10px"><div class="title">第二行：h(τ) → h(-τ) → h(t-τ)</div><canvas id="cRow2" width="1000" height="230"></canvas></div>
+ <div class="plot" style="margin-top:10px"><div class="title">第三行：x(τ)h(t-τ)、重叠面积与卷积结果 y(t)</div><canvas id="cRow3" width="1000" height="300"></canvas></div>
+ <div id="ctState" class="info"></div>`;
+ setHint('拖动 t 时只观察三行：第一行是固定的 x(τ)；第二行看 h(τ) 如何翻转、再随 t 平移；第三行看重叠区域如何决定当前积分值 y(t)。');
+ drawCTConv();
+}
+function sigVal(type,x){
+ if(type==='rect') return (x>=0&&x<=1)?1:0;
+ if(type==='tri') return (x>=0&&x<=1)?(1-Math.abs(2*x-1)):0;
+ return 0;
+}
+function drawSignalCanvas(id,fn,xmin=-1.5,xmax=2.5){
+ const c=document.getElementById(id),ctx=c.getContext('2d'),m=axis(ctx,c.width,c.height,xmin,xmax,-.2,1.3);
+ const pts=[];for(let i=0;i<=700;i++){const x=xmin+(xmax-xmin)*i/700;pts.push([x,fn(x)])}drawPolyline(ctx,m,pts);
+}
+// 缓存连续卷积输出曲线，仅在 x/h 类型变化时重算
+let _ctOutCache={key:'',pts:null};
+function getCTOutputCurve(xt,ht,xmin,xmax){
+ const key=xt+'|'+ht;
+ if(_ctOutCache.key===key && _ctOutCache.pts) return _ctOutCache.pts;
+ const out=[];
+ for(let i=0;i<=500;i++){
+   const tt=xmin+(xmax-xmin)*i/500;
+   let s=0;
+   for(let k=0;k<=500;k++){
+     const tau=xmin+(xmax-xmin)*k/500;
+     s+=sigVal(xt,tau)*sigVal(ht,tt-tau)*((xmax-xmin)/500);
+   }
+   out.push([tt,s]);
+ }
+ _ctOutCache={key,pts:out};
+ return out;
+}
+function drawCTConv(){
+ const t=Number(document.getElementById('tSlider').value);
+ const xt=document.getElementById('xType').value;
+ const ht=document.getElementById('hType').value;
+ const stage=document.getElementById('hStage').value;
+ document.getElementById('tShow').textContent=t.toFixed(2);
+
+ const xmin=-1.5,xmax=2.5;
+
+ // Row 1: x(tau)
+ {
+   const c=document.getElementById('cRow1'),ctx=c.getContext('2d'),m=axis(ctx,c.width,c.height,xmin,xmax,-0.2,1.35);
+   const pts=[];for(let i=0;i<=800;i++){const x=xmin+(xmax-xmin)*i/800;pts.push([x,sigVal(xt,x)])}
+   drawPolyline(ctx,m,pts,'#2563eb');
+   ctx.fillStyle='#111827';ctx.font='14px Arial';ctx.fillText('x(τ)',16,20);
+ }
+
+ // Row 2: original / flip / shift in ONE panel
+ {
+   const c=document.getElementById('cRow2'),ctx=c.getContext('2d'),m=axis(ctx,c.width,c.height,xmin,xmax,-0.2,1.35);
+   const plot=(fn,color,dash,label,yLabel)=>{
+     ctx.save();ctx.setLineDash(dash);const pts=[];for(let i=0;i<=800;i++){const x=xmin+(xmax-xmin)*i/800;pts.push([x,fn(x)])}
+     drawPolyline(ctx,m,pts,color);ctx.restore();
+     ctx.fillStyle=color;ctx.font='13px Arial';ctx.fillText(label,18,yLabel);
+   };
+   if(stage==='original'){
+      plot(x=>sigVal(ht,x),'#64748b',[],'h(τ)',20);
+   }else if(stage==='flip'){
+      plot(x=>sigVal(ht,-x),'#7c3aed',[],'h(-τ)',20);
+   }else if(stage==='shift'){
+      plot(x=>sigVal(ht,t-x),'#dc2626',[],'h(t-τ)',20);
+   }else{
+      plot(x=>sigVal(ht,x),'#64748b',[6,5],'h(τ)',20);
+      plot(x=>sigVal(ht,-x),'#7c3aed',[3,4],'h(-τ)',38);
+      plot(x=>sigVal(ht,t-x),'#dc2626',[],'h(t-τ)',56);
+   }
+   ctx.strokeStyle='rgba(220,38,38,.25)';ctx.setLineDash([4,4]);ctx.beginPath();ctx.moveTo(m.X(t),0);ctx.lineTo(m.X(t),c.height);ctx.stroke();ctx.setLineDash([]);
+ }
+
+ // Row 3: product + current integral + output curve in same panel
+ let curr=0,N=1000;
+ {
+   const c=document.getElementById('cRow3'),ctx=c.getContext('2d');
+   ctx.clearRect(0,0,c.width,c.height);
+
+   const leftW=Math.floor(c.width*0.64), gap=35, rightX=leftW+gap, rightW=c.width-rightX-10;
+   const m1=axisPartial(ctx,0,0,leftW,c.height,xmin,xmax,-0.2,1.35);
+   const prodPts=[];
+   for(let i=0;i<=800;i++){
+      const tau=xmin+(xmax-xmin)*i/800;
+      const v=sigVal(xt,tau)*sigVal(ht,t-tau);
+      prodPts.push([tau,v]);
+   }
+   drawPolylinePartial(ctx,m1,prodPts,'#2563eb');
+
+   ctx.fillStyle='rgba(37,99,235,.20)';
+   ctx.beginPath();
+   let started=false;
+   for(let i=0;i<=800;i++){
+      const tau=xmin+(xmax-xmin)*i/800;
+      const v=sigVal(xt,tau)*sigVal(ht,t-tau);
+      if(v>0 && !started){ctx.moveTo(m1.X(tau),m1.Y(0));started=true;}
+      if(started) ctx.lineTo(m1.X(tau),m1.Y(v));
+   }
+   if(started){
+      for(let i=800;i>=0;i--){
+        const tau=xmin+(xmax-xmin)*i/800;
+        const v=sigVal(xt,tau)*sigVal(ht,t-tau);
+        if(v>0){ctx.lineTo(m1.X(tau),m1.Y(0));break;}
+      }
+      ctx.closePath();ctx.fill();
+   }
+
+   for(let k=0;k<=N;k++){
+      const tau=xmin+(xmax-xmin)*k/N;
+      curr+=sigVal(xt,tau)*sigVal(ht,t-tau)*((xmax-xmin)/N);
+   }
+
+   ctx.fillStyle='#111827';ctx.font='13px Arial';ctx.fillText('乘积 x(τ)h(t-τ)',14,20);
+   ctx.fillText('当前积分面积 ≈ '+curr.toFixed(3),14,40);
+
+   ctx.strokeStyle='#e5e7eb';ctx.beginPath();ctx.moveTo(leftW+gap/2,10);ctx.lineTo(leftW+gap/2,c.height-10);ctx.stroke();
+
+   const m2=axisPartial(ctx,rightX,0,rightW,c.height,-1.5,2.5,-0.2,1.35);
+   const out=getCTOutputCurve(xt,ht,xmin,xmax);
+   drawPolylinePartial(ctx,m2,out,'#16a34a');
+   ctx.fillStyle='#dc2626';ctx.beginPath();ctx.arc(m2.X(t),m2.Y(curr),5,0,Math.PI*2);ctx.fill();
+   ctx.fillStyle='#111827';ctx.fillText('卷积输出 y(t)',rightX+8,20);
+   ctx.fillText('红点：当前 t',rightX+8,40);
+ }
+
+ document.getElementById('ctState').innerHTML=
+   `当前 <b>t=${t.toFixed(2)}</b>。第二行中的 <b>h(t-τ)</b> 随 t 平移；第三行左侧显示乘积及其面积，右侧红点显示卷积曲线上的当前值 <b>y(t)≈${curr.toFixed(3)}</b>。`;
+ logEventThrottled({type:'ct_drag_3row',t,value:curr,stage}, 'ct_drag');
+}
+
+function axisPartial(ctx,x0,y0,w,h,xmin,xmax,ymin,ymax){
+ const X=x=>x0+(x-xmin)/(xmax-xmin)*w;
+ const Y=y=>y0+h-(y-ymin)/(ymax-ymin)*h;
+ ctx.strokeStyle='#cbd5e1';ctx.lineWidth=1;
+ ctx.beginPath();
+ if(ymin<=0&&ymax>=0){ctx.moveTo(x0,Y(0));ctx.lineTo(x0+w,Y(0));}
+ if(xmin<=0&&xmax>=0){ctx.moveTo(X(0),y0);ctx.lineTo(X(0),y0+h);}
+ ctx.stroke();
+ return {X,Y};
+}
+function drawPolylinePartial(ctx,map,pts,color){
+ ctx.strokeStyle=color;ctx.lineWidth=3;ctx.beginPath();
+ pts.forEach((p,i)=>i?ctx.lineTo(map.X(p[0]),map.Y(p[1])):ctx.moveTo(map.X(p[0]),map.Y(p[1])));
+ ctx.stroke();
+}
+function resetCT(){document.getElementById('xType').value='rect';document.getElementById('hType').value='rect';document.getElementById('tSlider').value=0;document.getElementById('hStage').value='shift';drawCTConv()}
+
+function parseSeq(id){
+ const raw=(document.getElementById(id)?.value||'').trim();
+ const vals=raw.split(/[\s,，]+/).filter(Boolean).map(Number);
+ return vals.length && vals.every(Number.isFinite) ? vals : [0];
+}
+function convDiscrete(x,h){
+ const y=Array(x.length+h.length-1).fill(0);
+ for(let i=0;i<x.length;i++) for(let j=0;j<h.length;j++) y[i+j]+=x[i]*h[j];
+ return y;
+}
+function stemPlot(ctx,map,index,value,color='#2563eb',radius=4){
+ ctx.strokeStyle=color;ctx.lineWidth=2;
+ ctx.beginPath();ctx.moveTo(map.X(index),map.Y(0));ctx.lineTo(map.X(index),map.Y(value));ctx.stroke();
+ ctx.fillStyle=color;ctx.beginPath();ctx.arc(map.X(index),map.Y(value),radius,0,Math.PI*2);ctx.fill();
+}
+function renderDTConv(){
+ document.getElementById('paramPanel').innerHTML=`
+ <div class="field"><label>输入序列 x[n]</label><input id="xSeq" type="text" value="1, 1, 1" onchange="refreshDTControls()"></div>
+ <div class="field"><label>x[n] 的起始索引</label><input id="xStart" type="number" value="0" step="1" onchange="refreshDTControls()"></div>
+ <div class="field"><label>冲激响应 h[n]</label><input id="hSeq" type="text" value="1, 2" onchange="refreshDTControls()"></div>
+ <div class="field"><label>h[n] 的起始索引</label><input id="hStart" type="number" value="0" step="1" onchange="refreshDTControls()"></div>
+ <div class="field"><label>当前输出位置 n：<span id="nShow">0</span></label><input id="nSlider" type="range" min="0" max="3" step="1" value="0" oninput="drawDTConv()"></div>
+ <button class="btn ghost" onclick="resetDT()">恢复默认</button>`;
+ document.getElementById('knowledgePanel').innerHTML=`
+ <p>离散时间卷积定义：</p>
+ \\[y[n]=(x*h)[n]=\\sum_{k=-\\infty}^{\\infty}x[k]\\,h[n-k]\\]
+ <div class="info"><b>观察重点：</b>与连续卷积完全对应：先把 \\(h[k]\\) 翻转为 \\(h[-k]\\)，再平移得到 \\(h[n-k]\\)，与 \\(x[k]\\) 逐点相乘，最后对所有 k 求和。</div>`;
+ document.getElementById('vizPanel').innerHTML=`
+ <div class="plot"><div class="title">第一行：输入序列 x[k]</div><canvas id="dtRow1" width="1000" height="210"></canvas></div>
+ <div class="plot" style="margin-top:10px">
+   <div class="title">第二行：h[k] → h[-k] → h[n-k]</div>
+   <div class="legend"><span style="--c:#64748b">h[k]</span><span style="--c:#7c3aed">h[-k]</span><span style="--c:#dc2626">h[n-k]</span></div>
+   <canvas id="dtRow2" width="1000" height="230"></canvas>
+ </div>
+ <div class="plot" style="margin-top:10px"><div class="title">第三行：逐点乘积 x[k]h[n-k]、求和与完整卷积 y[n]</div><canvas id="dtRow3" width="1000" height="300"></canvas></div>
+ <div id="dtState" class="info"></div>`;
+ setHint('先看第二行：灰色是 h[k]，紫色是翻转后的 h[-k]，红色是当前位置对应的 h[n-k]。然后看第三行左侧哪些样点重叠，并把乘积求和。');
+ refreshDTControls();
+}
+function refreshDTControls(){
+ const x=parseSeq('xSeq'),h=parseSeq('hSeq');
+ const xs=Number(document.getElementById('xStart').value)||0, hs=Number(document.getElementById('hStart').value)||0;
+ const yStart=xs+hs, yEnd=yStart+x.length+h.length-2;
+ const s=document.getElementById('nSlider');
+ s.min=yStart;s.max=yEnd;
+ if(Number(s.value)<yStart||Number(s.value)>yEnd)s.value=yStart;
+ drawDTConv();
+}
+function resetDT(){
+ document.getElementById('xSeq').value='1, 1, 1';document.getElementById('hSeq').value='1, 2';
+ document.getElementById('xStart').value=0;document.getElementById('hStart').value=0;refreshDTControls();
+}
+function drawDTConv(){
+ const x=parseSeq('xSeq'),h=parseSeq('hSeq');
+ const xs=Number(document.getElementById('xStart').value)||0, hs=Number(document.getElementById('hStart').value)||0;
+ const n=Number(document.getElementById('nSlider').value);document.getElementById('nShow').textContent=n;
+ const xIdx=x.map((_,i)=>xs+i),hIdx=h.map((_,i)=>hs+i),flippedIdx=hIdx.map(k=>-k),shiftedIdx=hIdx.map(k=>n-k);
+ const y=convDiscrete(x,h),yStart=xs+hs,yIdx=y.map((_,i)=>yStart+i);
+ const allIdx=[...xIdx,...hIdx,...flippedIdx,...shiftedIdx,...yIdx];
+ const xmin=Math.min(...allIdx)-1,xmax=Math.max(...allIdx)+1;
+ const maxAmp=Math.max(1,...x.map(Math.abs),...h.map(Math.abs),...y.map(Math.abs));
+ const ymin=-maxAmp*.25,ymax=maxAmp*1.35;
+ {
+   const c=document.getElementById('dtRow1'),ctx=c.getContext('2d'),m=axis(ctx,c.width,c.height,xmin,xmax,ymin,ymax);
+   x.forEach((v,i)=>stemPlot(ctx,m,xs+i,v,'#2563eb'));ctx.fillStyle='#111827';ctx.font='13px Arial';ctx.fillText('x[k]',14,18);
+ }
+ {
+   const c=document.getElementById('dtRow2'),ctx=c.getContext('2d'),m=axis(ctx,c.width,c.height,xmin,xmax,ymin,ymax);
+   h.forEach((v,i)=>stemPlot(ctx,m,hs+i,v,'#64748b',3));h.forEach((v,i)=>stemPlot(ctx,m,-(hs+i),v,'#7c3aed',3));h.forEach((v,i)=>stemPlot(ctx,m,n-(hs+i),v,'#dc2626',5));
+   ctx.strokeStyle='rgba(220,38,38,.25)';ctx.setLineDash([4,4]);ctx.beginPath();ctx.moveTo(m.X(n),0);ctx.lineTo(m.X(n),c.height);ctx.stroke();ctx.setLineDash([]);
+ }
+ let sum=0,terms=[];
+ {
+   const c=document.getElementById('dtRow3'),ctx=c.getContext('2d');ctx.clearRect(0,0,c.width,c.height);
+   const leftW=Math.floor(c.width*.62),gap=35,rightX=leftW+gap,rightW=c.width-rightX-10;
+   const m1=axisPartial(ctx,0,0,leftW,c.height,xmin,xmax,ymin,ymax);
+   x.forEach((vx,i)=>{const k=xs+i,hj=n-k,hi=hj-hs;const vh=(Number.isInteger(hi)&&hi>=0&&hi<h.length)?h[hi]:0;const p=vx*vh;if(Math.abs(p)>1e-12)terms.push(`${vx}×${vh}`);sum+=p;stemPlot(ctx,m1,k,p,'#2563eb',5);});
+   ctx.fillStyle='#111827';ctx.font='13px Arial';ctx.fillText('x[k]h[n-k]',14,18);ctx.fillText(`当前求和 y[${n}] = ${sum.toFixed(3)}`,14,38);
+   ctx.strokeStyle='#e5e7eb';ctx.beginPath();ctx.moveTo(leftW+gap/2,10);ctx.lineTo(leftW+gap/2,c.height-10);ctx.stroke();
+   const m2=axisPartial(ctx,rightX,0,rightW,c.height,Math.min(...yIdx)-1,Math.max(...yIdx)+1,ymin,ymax);
+   y.forEach((v,i)=>stemPlot(ctx,m2,yStart+i,v,(yStart+i)===n?'#dc2626':'#16a34a',(yStart+i)===n?6:4));ctx.fillStyle='#111827';ctx.fillText('完整卷积 y[n]',rightX+8,18);
+ }
+ document.getElementById('dtState').innerHTML=`当前 n=<b>${n}</b>；有效重叠乘积：<b>${terms.length?terms.join(' + '):'无'}</b>；因此 <b>y[${n}]=${sum.toFixed(3)}</b>。完整卷积序列为 <b>[${y.map(v=>Number(v.toFixed(4))).join(', ')}]</b>，起始索引为 <b>${yStart}</b>。`;
+ logEventThrottled({type:'dt_drag',n,value:sum,x,h,x_start:xs,h_start:hs}, 'dt_drag');
+}
+
+function rlcImpulse(t,R,L,C){
+ if(t<0)return 0;const w0=Math.sqrt(1/(L*C)),alpha=R/(2*L),eps=1e-8;
+ if(alpha<w0-eps){const wd=Math.sqrt(w0*w0-alpha*alpha);return (w0*w0/wd)*Math.exp(-alpha*t)*Math.sin(wd*t);}
+ if(Math.abs(alpha-w0)<=eps)return w0*w0*t*Math.exp(-alpha*t);
+ const beta=Math.sqrt(alpha*alpha-w0*w0),r1=-alpha+beta,r2=-alpha-beta;return (w0*w0/(r1-r2))*(Math.exp(r1*t)-Math.exp(r2*t));
+}
+function zsInput(t,type,A,width){if(t<0)return 0;if(type==='step')return A;if(type==='pulse')return t<=width?A:0;if(type==='exp')return A*Math.exp(-t);return 0;}
+
+// 缓存 ZS 序列，仅在 R/L/C/输入类型/幅值/脉宽/tmax 变化时重算
+let _zsSeriesCache={key:'',data:null};
+function getZSSeries(R,L,C,type,A,width,tmax){
+ const key=[R,L,C,type,A,width,tmax].join('|');
+ if(_zsSeriesCache.key===key && _zsSeriesCache.data) return _zsSeriesCache.data;
+ const N=1200, dt=tmax/N;
+ const ts=Array.from({length:N+1},(_,i)=>i*dt);
+ const xv=ts.map(t=>zsInput(t,type,A,width));
+ const hv=ts.map(t=>rlcImpulse(t,R,L,C));
+ const yv=Array(N+1).fill(0);
+ for(let i=0;i<=N;i++){let s=0;for(let k=0;k<=i;k++)s+=xv[k]*hv[i-k];yv[i]=s*dt;}
+ const data={N,dt,ts,xv,hv,yv,tmax};
+ _zsSeriesCache={key,data};
+ return data;
+}
+
+function renderZS(){
+ document.getElementById('paramPanel').innerHTML=`
+ <div class="field"><label>电阻 R (Ω)</label><input id="rlcR" type="number" value="1" min="0.1" step="0.1" onchange="drawZS()"></div>
+ <div class="field"><label>电感 L (H)</label><input id="rlcL" type="number" value="1" min="0.1" step="0.1" onchange="drawZS()"></div>
+ <div class="field"><label>电容 C (F)</label><input id="rlcC" type="number" value="1" min="0.1" step="0.1" onchange="drawZS()"></div>
+ <div class="field"><label>输入 x(t)</label><select id="zsInputType" onchange="togglePulseWidth();drawZS()"><option value="step">单位阶跃</option><option value="pulse">矩形脉冲</option><option value="exp">衰减指数</option></select></div>
+ <div class="field"><label>输入幅值 A</label><input id="zsAmp" type="number" value="1" step="0.1" onchange="drawZS()"></div>
+ <div id="pulseWidthField" class="field hidden"><label>脉冲宽度 T (s)</label><input id="zsWidth" type="number" value="2" min="0.1" step="0.1" onchange="drawZS()"></div>
+ <div class="field"><label>观察时刻 t：<span id="zsTShow">2.00</span> s</label><input id="zsT" type="range" min="0" max="12" step="0.05" value="2" oninput="drawZS()"></div>`;
+ document.getElementById('knowledgePanel').innerHTML=`
+ <p><b>二阶连续 LTI 系统案例：串联 RLC 电路，输出取电容两端电压。</b></p>
+ <div class="circuit-wrap"><svg class="circuit-svg" viewBox="0 0 760 230" aria-label="串联RLC电路">
+ <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#2563eb"/></marker></defs>
+ <line x1="90" y1="55" x2="190" y2="55" stroke="#111827" stroke-width="3"/><path d="M190 55 l12 -18 l22 36 l22 -36 l22 36 l22 -36 l12 18" fill="none" stroke="#111827" stroke-width="3"/><text x="250" y="30" font-size="18">R</text>
+ <line x1="322" y1="55" x2="360" y2="55" stroke="#111827" stroke-width="3"/><path d="M360 55 c10 -28 22 -28 32 0 c10 -28 22 -28 32 0 c10 -28 22 -28 32 0 c10 -28 22 -28 32 0" fill="none" stroke="#111827" stroke-width="3"/><text x="420" y="28" font-size="18">L</text>
+ <line x1="488" y1="55" x2="600" y2="55" stroke="#111827" stroke-width="3"/><line x1="600" y1="55" x2="600" y2="92" stroke="#111827" stroke-width="3"/><line x1="570" y1="92" x2="630" y2="92" stroke="#111827" stroke-width="4"/><line x1="570" y1="108" x2="630" y2="108" stroke="#111827" stroke-width="4"/><line x1="600" y1="108" x2="600" y2="170" stroke="#111827" stroke-width="3"/><text x="642" y="106" font-size="18">C</text>
+ <line x1="600" y1="170" x2="90" y2="170" stroke="#111827" stroke-width="3"/><circle cx="90" cy="112" r="34" fill="none" stroke="#111827" stroke-width="3"/><line x1="90" y1="55" x2="90" y2="78" stroke="#111827" stroke-width="3"/><line x1="90" y1="146" x2="90" y2="170" stroke="#111827" stroke-width="3"/><text x="40" y="118" font-size="17">x(t)</text><line x1="665" y1="88" x2="665" y2="148" stroke="#2563eb" stroke-width="2.5" marker-end="url(#arrow)"/><text x="680" y="124" font-size="17" fill="#2563eb">y(t)=vC(t)</text>
+ </svg></div>
+ <div class="eqchain"><div class="eqstep">KVL：\\(x(t)=v_R(t)+v_L(t)+v_C(t)\\)</div><div class="eqstep">利用 \\(i(t)=C\\,\\frac{dy}{dt}\\)</div><div class="eqstep">建立微分方程：\\(LC\\,y''(t)+RC\\,y'(t)+y(t)=x(t)\\)</div></div>
+ <div class="info"><b>本任务顺序：</b>先调节 R、L、C 和输入参数，直接观察 \\(x(t)\\)、\\(h(t)\\) 与 \\(y_{zs}(t)\\) 的变化；完整求解方法放在可视化之后。第二章主线先用时域法，拉普拉斯法只作为后续章节的对照。</div>`;
+ document.getElementById('vizPanel').innerHTML=`
+ <div class="plot"><div class="title">第一行：输入 x(t)</div><canvas id="zsX" width="1000" height="210"></canvas></div>
+ <div class="plot" style="margin-top:10px"><div class="title">第二行：系统冲激响应 h(t)</div><canvas id="zsH" width="1000" height="210"></canvas></div>
+ <div class="plot" style="margin-top:10px"><div class="title">第三行：零状态响应 yzs(t)=x(t)*h(t)</div><canvas id="zsY" width="1000" height="230"></canvas></div>
+ <div class="plot" style="margin-top:10px"><div class="title">当前时刻的卷积被积函数 x(τ)h(t-τ)</div><canvas id="zsInt" width="1000" height="210"></canvas></div>
+ <div id="zsState" class="info"></div>
+ <details class="method-details" open><summary>方法一：时域法——由微分方程直接求 h(t)（本章主方法）</summary><div id="zsTimeDerivation" class="method-body formula">正在根据当前 R、L、C 生成时域推导……</div></details>
+ <details class="method-details"><summary>方法二：拉普拉斯法——由 H(s) 求 h(t)（后续章节对照）</summary><div id="zsLaplaceDerivation" class="method-body formula">正在根据当前 R、L、C 生成拉普拉斯域推导……</div></details>
+ <div class="info"><b>两种方法的共同终点：</b>得到同一个系统冲激响应 \\(h(t)\\) 后，零初始条件下任意输入的零状态响应为 \\[y_{zs}(t)=x(t)*h(t)=\\int_0^t x(\\tau)h(t-\\tau)\\,d\\tau.\\]</div>
+ `;
+ _zsDerivationKey='';
+ setHint('先调 R、L、C 并观察三条波形；需要解释 h(t) 的来源时，再展开图形下方的“时域法”。拉普拉斯法作为后续章节的对照方法保留。');togglePulseWidth();drawZS();
+}
+function togglePulseWidth(){const f=document.getElementById('pulseWidthField'),sel=document.getElementById('zsInputType');if(f&&sel)f.classList.toggle('hidden',sel.value!=='pulse');}
+function drawCurveCanvas(id,fn,tmax,cursor=null,color='#2563eb',xLabel='t (s)',yLabel=''){
+ const c=document.getElementById(id),ctx=c.getContext('2d'),values=[];for(let i=0;i<=800;i++){const t=tmax*i/800;values.push([t,fn(t)])}
+ const ys=values.map(p=>p[1]),maxAbs=Math.max(1e-6,...ys.map(Math.abs));let ymin=Math.min(-.15*maxAbs,...ys),ymax=Math.max(.15*maxAbs,...ys),pad=Math.max(.15,(ymax-ymin)*.12);ymin-=pad;ymax+=pad;
+ const m=axis(ctx,c.width,c.height,0,tmax,ymin,ymax);drawPolyline(ctx,m,values,color);annotateAxis(ctx,m,c.width,c.height,0,tmax,ymin,ymax,xLabel,yLabel);
+ if(cursor!==null){ctx.strokeStyle='rgba(220,38,38,.35)';ctx.setLineDash([4,4]);ctx.beginPath();ctx.moveTo(m.X(cursor),0);ctx.lineTo(m.X(cursor),c.height);ctx.stroke();ctx.setLineDash([]);const v=fn(cursor);ctx.fillStyle='#dc2626';ctx.beginPath();ctx.arc(m.X(cursor),m.Y(v),5,0,Math.PI*2);ctx.fill();ctx.fillStyle='#b91c1c';ctx.font='12px Arial';ctx.fillText(`t=${cursor.toFixed(2)} s`,Math.max(4,Math.min(c.width-82,m.X(cursor)+6)),16);}return {values,map:m,ymin,ymax,ctx,canvas:c};
+}
+function updateZSTimeDerivation(R,L,C){
+ const el=document.getElementById('zsTimeDerivation');if(!el)return;
+ const w02=1/(L*C),w0=Math.sqrt(w02),alpha=R/(2*L),delta=w02-alpha*alpha,eps=1e-7;
+ const f=v=>Number(v.toFixed(4));
+ let branch='';
+ if(delta>eps){
+   const wd=Math.sqrt(delta),B=w02/wd;
+   branch=`<div><b>③ 对 t&gt;0 求齐次方程：</b>特征根为 \\(r_{1,2}=-\\alpha\\pm j\\omega_d\\)，其中 \\(\\omega_d=\\sqrt{\\omega_0^2-\\alpha^2}=${f(wd)}\\)。</div>
+   <div>\\[h(t)=e^{-\\alpha t}\u005bA\\cos(\\omega_d t)+B\\sin(\\omega_d t)\u005d,\\quad t&gt;0\\]</div>
+   <div><b>④ 代入冲激初始条件：</b>由 \\(h(0^+)=0\\) 得 \\(A=0\\)；由 \\(h'(0^+)=1/(LC)=\\omega_0^2\\) 得 \\(B=\\omega_0^2/\\omega_d=${f(B)}\\)。</div>
+   <div>\\[\\boxed{h(t)=\\frac{\\omega_0^2}{\\omega_d}e^{-\\alpha t}\\sin(\\omega_d t)u(t)=${f(B)}e^{-${f(alpha)}t}\\sin(${f(wd)}t)u(t)}\\]</div>`;
+ }else if(Math.abs(delta)<=eps){
+   branch=`<div><b>③ 对 t&gt;0 求齐次方程：</b>临界阻尼时重根 \\(r=-\\alpha=-${f(alpha)}\\)，故 \\(h(t)=(A+Bt)e^{-\\alpha t}\\)。</div>
+   <div><b>④ 代入冲激初始条件：</b>\\(h(0^+)=0\\Rightarrow A=0\\)，\\(h'(0^+)=\\omega_0^2=${f(w02)}\\Rightarrow B=\\omega_0^2\\)。</div>
+   <div>\\[\\boxed{h(t)=\\omega_0^2 t e^{-\\alpha t}u(t)=${f(w02)}t e^{-${f(alpha)}t}u(t)}\\]</div>`;
+ }else{
+   const beta=Math.sqrt(alpha*alpha-w02),p1=-alpha+beta,p2=-alpha-beta,coef=w02/(p1-p2);
+   branch=`<div><b>③ 对 t&gt;0 求齐次方程：</b>两实根 \\(p_1=${f(p1)},\\ p_2=${f(p2)}\\)，故 \\(h(t)=Ae^{p_1t}+Be^{p_2t}\\)。</div>
+   <div><b>④ 代入冲激初始条件：</b>\\(h(0^+)=0\\Rightarrow A+B=0\\)；\\(h'(0^+)=\\omega_0^2=${f(w02)}\\Rightarrow A(p_1-p_2)=\\omega_0^2\\)。</div>
+   <div>\\[\\boxed{h(t)=\\frac{\\omega_0^2}{p_1-p_2}\\left(e^{p_1t}-e^{p_2t}\\right)u(t)=${f(coef)}\\left(e^{${f(p1)}t}-e^{${f(p2)}t}\\right)u(t)}\\]</div>`;
+ }
+ el.innerHTML=`<div><b>① 令输入为单位冲激：</b></div>
+ <div>\\[LC\\,h''(t)+RC\\,h'(t)+h(t)=\\delta(t)\\]</div>
+ <div><b>② 直接在 t=0 附近积分，得到冲激引起的初始跃变条件：</b></div>
+ <div>\\[h(0^-)=h'(0^-)=0,\\qquad h(0^+)=0,\\qquad h'(0^+)=\\frac{1}{LC}=${f(w02)}\\]</div>
+ <div class="muted">对 t&gt;0，右端冲激已经结束，方程变为齐次方程 \\(h''+2\\alpha h'+\\omega_0^2h=0\\)，其中 \\(\\alpha=R/(2L)=${f(alpha)}\\)，\\(\\omega_0=1/\\sqrt{LC}=${f(w0)}\\)。</div>${branch}`;
+ typeset(el);
+}
+function updateZSLaplaceDerivation(R,L,C){
+ const el=document.getElementById('zsLaplaceDerivation');if(!el)return;
+ const w02=1/(L*C),w0=Math.sqrt(w02),alpha=R/(2*L),delta=w02-alpha*alpha,eps=1e-7;
+ const f=v=>Number(v.toFixed(4));
+ let branch='';
+ if(delta>eps){
+   const wd=Math.sqrt(delta);
+   branch=`<div><b>③ 配方并判断阻尼：</b> \\(\\omega_d=\\sqrt{\\omega_0^2-\\alpha^2}=${f(wd)}\\)，当前为 <b>欠阻尼</b>。</div>
+   <div>\\[H(s)=\\frac{\\omega_0^2}{(s+\\alpha)^2+\\omega_d^2}\\]</div>
+   <div><b>④ 反拉普拉斯：</b></div>
+   <div>\\[\\boxed{h(t)=\\frac{\\omega_0^2}{\\omega_d}e^{-\\alpha t}\\sin(\\omega_d t)u(t)}\\]</div>`;
+ }else if(Math.abs(delta)<=eps){
+   branch=`<div><b>③ 临界阻尼：</b> \\(\\alpha=\\omega_0=${f(w0)}\\)。</div><div>\\[H(s)=\\frac{\\omega_0^2}{(s+\\alpha)^2}\\]</div><div><b>④ 反拉普拉斯：</b></div><div>\\[\\boxed{h(t)=\\omega_0^2t e^{-\\alpha t}u(t)}\\]</div>`;
+ }else{
+   const beta=Math.sqrt(alpha*alpha-w02),p1=-alpha+beta,p2=-alpha-beta;
+   branch=`<div><b>③ 过阻尼：</b>极点 \\(p_1=${f(p1)},\\ p_2=${f(p2)}\\)。</div><div>\\[H(s)=\\frac{\\omega_0^2}{(s-p_1)(s-p_2)}\\]</div><div><b>④ 部分分式展开并反拉普拉斯：</b></div><div>\\[\\boxed{h(t)=\\frac{\\omega_0^2}{p_1-p_2}\\left(e^{p_1t}-e^{p_2t}\\right)u(t)}\\]</div>`;
+ }
+ el.innerHTML=`<div><b>① 零初始条件下取拉普拉斯变换：</b></div><div>\\[(LCs^2+RCs+1)Y(s)=X(s)\\]</div>
+ <div><b>② 得到系统函数：</b></div><div>\\[H(s)=\\frac{Y(s)}{X(s)}=\\frac{1}{LCs^2+RCs+1}=\\frac{\\omega_0^2}{s^2+2\\alpha s+\\omega_0^2}\\]</div>
+ <div class="muted">这一路径放在图形之后，作为后续“拉普拉斯与 S 域系统”章节的对照方法。</div>${branch}`;
+ typeset(el);
+}
+let _zsDerivationKey='';
+function drawZS(){
+ const R=Math.max(.001,Number(document.getElementById('rlcR').value)||1),L=Math.max(.001,Number(document.getElementById('rlcL').value)||1),C=Math.max(.001,Number(document.getElementById('rlcC').value)||1);
+ const type=document.getElementById('zsInputType').value,A=Number(document.getElementById('zsAmp').value)||1,width=Math.max(.01,Number(document.getElementById('zsWidth')?.value)||2),tcur=Number(document.getElementById('zsT').value),tmax=Number(document.getElementById('zsT').max);document.getElementById('zsTShow').textContent=tcur.toFixed(2);
+ const {N,dt,xv,hv,yv} = getZSSeries(R,L,C,type,A,width,tmax);
+ const interp=(arr,t)=>{const q=Math.max(0,Math.min(N,t/dt)),i=Math.floor(q),f=q-i;if(i>=N)return arr[N];return arr[i]*(1-f)+arr[i+1]*f;};
+ const xPlot=drawCurveCanvas('zsX',t=>zsInput(t,type,A,width),tmax,tcur,'#2563eb','t (s)','x(t)');
+ if(type==='pulse'&&width<=tmax)markXValue(xPlot.ctx,xPlot.map,xPlot.canvas.width,xPlot.canvas.height,width,xPlot.map.Y(0),`T=${width.toFixed(2)} s`);
+ drawCurveCanvas('zsH',t=>rlcImpulse(t,R,L,C),tmax,tcur,'#7c3aed','t (s)','h(t)');drawCurveCanvas('zsY',t=>interp(yv,t),tmax,tcur,'#16a34a','t (s)','yzs(t)');
+ {const c=document.getElementById('zsInt'),ctx=c.getContext('2d'),vals=[];let integ=0;for(let i=0;i<=800;i++){const tau=tcur*i/800;vals.push([tau,zsInput(tau,type,A,width)*rlcImpulse(tcur-tau,R,L,C)]);}const maxAbs=Math.max(.1,...vals.map(p=>Math.abs(p[1]))),xmax=Math.max(.2,tcur),ymin=-1.2*maxAbs,ymax=1.2*maxAbs,m=axis(ctx,c.width,c.height,0,xmax,ymin,ymax);drawPolyline(ctx,m,vals,'#2563eb');annotateAxis(ctx,m,c.width,c.height,0,xmax,ymin,ymax,'τ (s)','x(τ)h(t-τ)');for(let k=0;k<=Math.floor(tcur/dt);k++)integ+=xv[k]*rlcImpulse(tcur-k*dt,R,L,C)*dt;ctx.fillStyle='#111827';ctx.font='13px Arial';ctx.fillText(`面积 ≈ yzs(${tcur.toFixed(2)}) = ${integ.toFixed(4)}`,14,18);}
+ const w0=Math.sqrt(1/(L*C)),alpha=R/(2*L),mode=alpha<w0-1e-6?'欠阻尼':Math.abs(alpha-w0)<=1e-6?'临界阻尼':'过阻尼',ycur=interp(yv,tcur);
+ // 推导只在 R/L/C 变化时更新
+ const derKey=[R,L,C].join('|');
+ if(derKey!==_zsDerivationKey){
+   updateZSTimeDerivation(R,L,C);updateZSLaplaceDerivation(R,L,C);
+   _zsDerivationKey=derKey;
+ }
+ document.getElementById('zsState').innerHTML=`当前参数：R=<b>${R}</b> Ω，L=<b>${L}</b> H，C=<b>${C}</b> F；自然频率 \\(\\omega_0=${w0.toFixed(3)}\\) rad/s，阻尼系数 \\(\\alpha=${alpha.toFixed(3)}\\)，属于 <b>${mode}</b>。在 t=<b>${tcur.toFixed(2)}</b> s 时，零状态响应约为 <b>${ycur.toFixed(4)}</b>。`;
+ typeset(document.getElementById('zsState'));
+ logEventThrottled({type:'zs_rlc_change',R,L,C,input:type,A,width,t:tcur,y:ycur,mode}, 'zs_drag');
+}
+
+function renderRectFT(){
+ document.getElementById('paramPanel').innerHTML=`<div class="field"><label>矩形脉冲宽度 T：<span id="Tshow">1.00</span></label><input id="Tslider" type="range" min="0.4" max="2.5" step="0.05" value="1" oninput="drawRectFT()"></div>`;
+ document.getElementById('knowledgePanel').innerHTML=`\\[x(t)=\\operatorname{rect}(t/T)\\quad\\Longrightarrow\\quad X(j\\omega)=T\\,\\operatorname{sinc}(\\omega T/2)\\]<div class="info">时域变宽，频域主瓣变窄；时域变窄，频域展宽。</div>`;
+ document.getElementById('vizPanel').innerHTML=`<div class="plotgrid">${basicCanvas('ftt','时域 x(t)')}${basicCanvas('ftw','幅度谱 |X(jω)|')}</div>`;
+
+ setHint('先拖动 T，再观察时域宽度和频域主瓣宽度是否呈反向变化。');drawRectFT();
+}
+function drawRectFT(){
+ const T=Number(document.getElementById('Tslider').value);document.getElementById('Tshow').textContent=T.toFixed(2);
+ let c=document.getElementById('ftt'),ctx=c.getContext('2d'),m=axis(ctx,c.width,c.height,-3,3,-.2,1.3);drawRect(ctx,m,-T/2,T/2,1);
+ c=document.getElementById('ftw');ctx=c.getContext('2d');m=axis(ctx,c.width,c.height,-12,12,-.2,2.7);
+ const pts=[];for(let i=0;i<=700;i++){const w=-12+24*i/700;const z=w*T/2;const y=Math.abs(Math.abs(z)<1e-9?T:T*Math.sin(z)/z);pts.push([w,y])}drawPolyline(ctx,m,pts);
+ logEventThrottled({type:'ft_width',T}, 'ft_drag');
+}
+
+function renderTimeShift(){
+ document.getElementById('paramPanel').innerHTML=`<div class="field"><label>时移 t₀：<span id="tsShow">0.0</span></label><input id="tsSlider" type="range" min="-2" max="2" step="0.1" value="0" oninput="drawTimeShift()"></div>`;
+ document.getElementById('knowledgePanel').innerHTML=`\\[x(t-t_0)\\longleftrightarrow X(j\\omega)e^{-j\\omega t_0}\\]<div class="info">时移不改变幅度谱，只改变相位谱。</div>`;
+ document.getElementById('vizPanel').innerHTML=`<div class="plotgrid">${basicCanvas('tst','时域信号')}${basicCanvas('tsp','相位谱示意')}</div>`;setHint('改变 t₀，观察时域平移，同时相位谱斜率变化。');drawTimeShift();
+}
+function drawTimeShift(){
+ const t0=Number(document.getElementById('tsSlider').value);document.getElementById('tsShow').textContent=t0.toFixed(1);
+ let c=document.getElementById('tst'),ctx=c.getContext('2d'),m=axis(ctx,c.width,c.height,-3,3,-.2,1.3);drawRect(ctx,m,t0-.5,t0+.5,1);
+ c=document.getElementById('tsp');ctx=c.getContext('2d');m=axis(ctx,c.width,c.height,-8,8,-10,10);drawPolyline(ctx,m,[[-8,8*t0],[8,-8*t0]]);
+ logEventThrottled({type:'ts_drag',t0}, 'ts_drag');
+}
+
+function renderSampling(){
+ document.getElementById('paramPanel').innerHTML=`<div class="field"><label>信号最高频率 fₘ(kHz)</label><input id="fm" type="number" value="3" min="0.5" step="0.5" onchange="drawSampling()"></div><div class="field"><label>采样频率 fₛ(kHz)：<span id="fsShow">6.0</span></label><input id="fs" type="range" min="2" max="12" step="0.1" value="6" oninput="drawSampling()"></div>`;
+ document.getElementById('knowledgePanel').innerHTML=`\\[f_s\\ge 2f_m\\]<div class="info">抽样在频域中对应原频谱以 fₛ 为间隔周期复制；当副本重叠时发生混叠。</div>`;
+ document.getElementById('vizPanel').innerHTML=basicCanvas('sc','频谱副本示意')+'<div id="sstate" class="info"></div>';
+
+ setHint('比较采样频率与最高频率的两倍，并观察相邻频谱副本是否重叠。');
+ drawSampling();
+}
+function drawSampling(){
+ const fm=Number(document.getElementById('fm').value),fs=Number(document.getElementById('fs').value);document.getElementById('fsShow').textContent=fs.toFixed(1);
+ const c=document.getElementById('sc'),ctx=c.getContext('2d'),m=axis(ctx,c.width,c.height,-15,15,-.1,1.2);
+ [-2,-1,0,1,2].forEach(k=>{const cen=k*fs;drawPolyline(ctx,m,[[cen-fm,0],[cen,1],[cen+fm,0]],k===0?'#2563eb':'#64748b')});
+ document.getElementById('sstate').innerHTML=fs>=2*fm?'<b>当前无混叠：</b>相邻频谱副本不重叠。':'<b>当前发生混叠：</b>相邻频谱副本已经重叠。';
+ logEventThrottled({type:'sampling',fm,fs,alias:fs<2*fm}, 'sampling_drag');
+}
+
+function renderModulation(){
+ document.getElementById('knowledgePanel').innerHTML=`<p>基带信号乘以余弦载波后，频谱向正、负载频各搬移一次：</p>
+ <div class="formula">\\[x(t)\\cos(\\omega_0t)\\longleftrightarrow \\tfrac12[X(\\omega-\\omega_0)+X(\\omega+\\omega_0)]\\]</div>
+ <p>无失真传输只允许对波形进行固定倍数缩放与延迟：</p>
+ <div class="formula">\\[y(t)=Kx(t-t_d),\\qquad H(\\omega)=Ke^{-j\\omega t_d}\\]</div>`;
+ setHint('余弦调制有两个频谱副本；无失真传输则保持原信号的波形。');
+}
+
+function renderLaplace(){
+ document.getElementById('knowledgePanel').innerHTML=`\\[H(s)=\\frac{Y(s)}{X(s)}\\quad(\\text{零初始条件})\\]<p>例如 \\(\\dot y(t)+ay(t)=bx(t)\\)，零初始条件下：</p>\\[H(s)=\\frac{b}{s+a}\\]`;
+ setHint('系统函数的分母根就是极点。');
+}
+
+function renderPole(){
+ document.getElementById('paramPanel').innerHTML=`<div class="field"><label>实极点 p：<span id="pShow">-1.0</span></label><input id="pSlider" type="range" min="-5" max="2" step="0.1" value="-1" oninput="drawPole()"></div>`;
+ document.getElementById('knowledgePanel').innerHTML=`<p>极点 \\(p=\\sigma+j\\omega_0\\) 对应自然响应中的 \\(e^{pt}\\)。</p><div class="info">实部决定衰减/增长速度；虚部决定振荡频率。</div>`;
+ document.getElementById('vizPanel').innerHTML=basicCanvas('pc','自然响应 e^{pt}')+'<div id="pstate" class="info"></div>';setHint('把极点从左半平面拖到右半平面，观察响应由衰减变成增长。');drawPole();
+}
+function drawPole(){
+ const p=Number(document.getElementById('pSlider').value);document.getElementById('pShow').textContent=p.toFixed(1);const c=document.getElementById('pc'),ctx=c.getContext('2d'),m=axis(ctx,c.width,c.height,0,5,-.1,3.2);const pts=[];for(let i=0;i<=400;i++){let t=5*i/400,y=Math.exp(p*t);if(y>3)y=3;pts.push([t,y])}drawPolyline(ctx,m,pts);
+ document.getElementById('pstate').innerHTML=p<0?'左半平面极点：自然响应衰减。':p>0?'右半平面极点：自然响应增长。':'位于虚轴边界，需要结合系统进一步判断。';
+ logEventThrottled({type:'pole_drag',p}, 'pole_drag');
+}
+
+function renderZROC(){
+ document.getElementById('knowledgePanel').innerHTML=`\\[X(z)=\\sum_{n=-\\infty}^{\\infty}x[n]z^{-n}\\]<div class="info">离散LTI系统稳定的重要条件：单位圆必须包含在H(z)的ROC内。</div>`;
+ setHint('判断单位圆 |z|=1 是否包含在ROC中。');renderRecords();
+}
+
+// ===== 持久化层（单例 IndexedDB）=====
+let CURRENT_STUDENT_ID = 'Student_001';
+// 从 URL ?student_id=xxx 读取并落地
+try{
+  const _urlSid = new URLSearchParams(location.search).get('student_id');
+  CURRENT_STUDENT_ID = _urlSid || localStorage.getItem('signal_student_id') || CURRENT_STUDENT_ID;
+  if(_urlSid){
+    localStorage.setItem('signal_student_id', _urlSid);
+  }
+}catch(e){}
+
+let _dbPromise = null;
+function openLocalDB(){
+  if(_dbPromise) return _dbPromise;
+  _dbPromise = new Promise((resolve,reject)=>{
+    const req=indexedDB.open('signal_system_agent',1);
+    req.onupgradeneeded=()=>{
+      const db=req.result;
+      if(!db.objectStoreNames.contains('events')){
+        const s=db.createObjectStore('events',{keyPath:'id',autoIncrement:true});
+        s.createIndex('student_id','student_id',{unique:false});
+        s.createIndex('created_at','created_at',{unique:false});
+      }
+      if(!db.objectStoreNames.contains('submissions')){
+        const s=db.createObjectStore('submissions',{keyPath:'id',autoIncrement:true});
+        s.createIndex('student_id','student_id',{unique:false});
+        s.createIndex('question_id','question_id',{unique:false});
+      }
+    };
+    req.onsuccess=()=>resolve(req.result);
+    req.onerror=()=>reject(req.error);
+  });
+  return _dbPromise;
+}
+async function localPut(store,obj){
+  const db=await openLocalDB();
+  return new Promise((resolve,reject)=>{
+    const tx=db.transaction(store,'readwrite');
+    tx.objectStore(store).add(obj);
+    tx.oncomplete=()=>resolve(true);
+    tx.onerror=()=>reject(tx.error);
+  });
+}
+async function saveEventPersistent(evt){
+  const obj={student_id:CURRENT_STUDENT_ID,created_at:new Date().toISOString(),...evt};
+  try{ await localPut('events',obj); }catch(e){}
+}
+async function saveSubmissionPersistent(obj){
+  const row={student_id:CURRENT_STUDENT_ID,created_at:new Date().toISOString(),...obj};
+  try{ await localPut('submissions',row); }catch(e){}
+}
+async function restorePracticeAttempts(){
+  try{
+    const db=await openLocalDB();
+    const saved=await new Promise((resolve,reject)=>{
+      const req=db.transaction('submissions','readonly').objectStore('submissions').index('student_id').getAll(CURRENT_STUDENT_ID);
+      req.onsuccess=()=>resolve(req.result);
+      req.onerror=()=>reject(req.error);
+    });
+    const latest=new Map(saved.filter(row=>row.practice_version===1).map(row=>[row.question_id,row]));
+    for(const [id,row] of latest)if(!practiceAttempts.has(id))practiceAttempts.set(id,row);
+    if(!document.getElementById('module').classList.contains('hidden')&&!practicePanel.contains(document.activeElement))renderPractice();
+  }catch(e){}
+}
+async function exportLocalData(){
+  const db=await openLocalDB();
+  const getAll=(store)=>new Promise((resolve,reject)=>{
+    const tx=db.transaction(store,'readonly');
+    const req=tx.objectStore(store).getAll();
+    req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);
+  });
+  const data={events:await getAll('events'),submissions:await getAll('submissions')};
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json;charset=utf-8'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='signal_system_agent_data.json';a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+// ===== 教师端：从 IndexedDB 读回并渲染 =====
+let teacherEvents=[];
+let teacherSubs=[];
+async function loadAllFromLocalDB(){
+  try{
+    const db=await openLocalDB();
+    const getAll=(store)=>new Promise((resolve,reject)=>{
+      const tx=db.transaction(store,'readonly');
+      const req=tx.objectStore(store).getAll();
+      req.onsuccess=()=>resolve(req.result||[]);
+      req.onerror=()=>reject(req.error);
+    });
+    teacherEvents=await getAll('events');
+    teacherSubs=await getAll('submissions');
+  }catch(e){
+    teacherEvents=[];teacherSubs=[];
+  }
+}
+function renderTeacherKPI(subs){
+  const students=new Set(subs.map(s=>s.student_id).filter(Boolean));
+  const kpiStudents=students.size;
+  // 已完成核心任务：至少完成 1 个模块的学生 / 参与学生
+  const moduleDone={};
+  students.forEach(sid=>moduleDone[sid]=new Set());
+  subs.forEach(s=>{ if(s.student_id&&s.module) moduleDone[s.student_id].add(s.module); });
+  let completed=0;
+  students.forEach(sid=>{ if(moduleDone[sid].size>=1) completed++; });
+  const kpiDone = students.size ? Math.round(completed/students.size*100)+'%' : '-';
+  // 需重点关注：错误率 >= 50% 且提交 >= 3 次
+  const byStudent={};
+  subs.forEach(s=>{
+    if(!s.student_id) return;
+    byStudent[s.student_id]=byStudent[s.student_id]||{total:0,wrong:0};
+    byStudent[s.student_id].total++;
+    if(s.is_correct===false) byStudent[s.student_id].wrong++;
+  });
+  let focus=0;
+  Object.values(byStudent).forEach(v=>{ if(v.total>=3 && v.wrong/v.total>=0.5) focus++; });
+  // 重复错误率：同一 question_id 答错 >= 2 次
+  const byQ={};
+  subs.forEach(s=>{
+    if(!s.question_id) return;
+    byQ[s.question_id]=byQ[s.question_id]||{total:0,wrong:0};
+    byQ[s.question_id].total++;
+    if(s.is_correct===false) byQ[s.question_id].wrong++;
+  });
+  const qIds=Object.keys(byQ);
+  let repeat=0; qIds.forEach(q=>{ if(byQ[q].wrong>=2) repeat++; });
+  const kpiRepeat = qIds.length ? Math.round(repeat/qIds.length*100)+'%' : '-';
+  document.getElementById('kpiStudents').textContent = kpiStudents || '-';
+  document.getElementById('kpiDone').textContent = kpiDone;
+  document.getElementById('kpiFocus').textContent = focus || '-';
+  document.getElementById('kpiRepeat').textContent = kpiRepeat;
+}
+function renderTeacherTable(subs){
+  const suggestionMap={
+    [modules.conv.title]:'区分冲激抽样、卷积支撑区间与零状态响应',
+    [modules.fourier.title]:'对比离散谱线和连续频谱，复习时移性质',
+    [modules.sampling.title]:'复习频谱复制、余弦搬移和无失真传输条件',
+    [modules.laplace.title]:'由系统函数的极点判断自然响应和稳定性',
+    [modules.z.title]:'结合收敛域与单位圆判断稳定性',
+    '卷积与LTI':'加强图解卷积与系统响应联系',
+    '傅里叶变换与频谱':'强化参数—图形—公式联动',
+    '抽样与混叠':'增加动态频谱复制实验',
+    '拉普拉斯与S域系统':'增加系统函数与极点联系',
+    '零极点与系统特性':'增加极点拖动与响应观察',
+    'Z变换与离散系统':'增加z平面与单位圆交互'
+  };
+  const byModule={};
+  subs.forEach(s=>{
+    const m=s.module||'未分类';
+    byModule[m]=byModule[m]||{total:0,wrong:0,errors:{}};
+    byModule[m].total++;
+    if(s.is_correct===false){
+      byModule[m].wrong++;
+      if(s.error_type) byModule[m].errors[s.error_type]=(byModule[m].errors[s.error_type]||0)+1;
+    }
+  });
+  const rows=Object.keys(byModule).map(m=>{
+    const info=byModule[m];
+    const rate=info.total?Math.round(info.wrong/info.total*100)+'%':'-';
+    let topErr='-',topCount=0;
+    Object.entries(info.errors).forEach(([k,v])=>{ if(v>topCount){topCount=v;topErr=k;} });
+    const weak = topErr + `（错误率 ${rate}，共 ${info.total} 次）`;
+    const sug = suggestionMap[m]||'暂无建议';
+    return `<tr><td>${m}</td><td>${weak}</td><td>${sug}</td></tr>`;
+  });
+  document.getElementById('teacherTableBody').innerHTML = rows.length ? rows.join('') : '<tr><td colspan="3" class="muted">暂无提交数据。</td></tr>';
+}
+function renderTeacherLog(evts){
+  const el=document.getElementById('eventLog');
+  if(!el) return;
+  if(!evts||!evts.length){ el.textContent='暂无交互记录。'; return; }
+  const sorted=evts.slice().sort((a,b)=>String(b.created_at||'').localeCompare(String(a.created_at||'')));
+  el.textContent = JSON.stringify(sorted.slice(0,200),null,2);
+}
+async function refreshTeacherView(){
+  await loadAllFromLocalDB();
+  renderTeacherKPI(teacherSubs);
+  renderTeacherTable(teacherSubs);
+  renderTeacherLog(teacherEvents);
+}
+window.refreshTeacherView = refreshTeacherView;
+
+window.addEventListener('DOMContentLoaded',()=>{
+  renderModuleNavigation();
+  restorePracticeAttempts();
+  const el=document.getElementById('dataMode');
+  if(el) el.textContent='浏览器本地 IndexedDB';
+  const sidEl=document.getElementById('studentIdShow');
+  if(sidEl) sidEl.textContent=CURRENT_STUDENT_ID;
+});
+
+</script>
+</body>
+</html>
